@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -54,6 +56,7 @@ fun ContactDetails(
     Column(
         modifier = modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -87,7 +90,7 @@ fun ContactDetails(
             if (contact.isFavorite) {
                 Image(
                     painter = painterResource(id = android.R.drawable.star_big_on),
-                    contentDescription = null,
+                    contentDescription = stringResource(id = R.string.favorite_contact),
                     modifier = Modifier
                         .padding(start = 8.dp)
                         .size(24.dp)
@@ -113,6 +116,8 @@ fun ContactDetails(
                 value = contact.email
             )
         }
+
+        Spacer(modifier = Modifier.height(16.dp))
     }
 }
 
